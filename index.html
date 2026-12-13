@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ウラオモテ診断｜外の顔×中の顔でわかる12タイプ</title>
+<meta name="description" content="外の顔×中の顔で12タイプ。16問（10秒診断なら2問）で、あなたのウラオモテタイプとあるある、恋愛傾向、相性がわかる性格診断。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ウラオモテ診断">
+<meta property="og:title" content="ウラオモテ診断｜外の顔×中の顔でわかる12タイプ">
+<meta property="og:description" content="外の顔×中の顔で12タイプ。16問（10秒診断なら2問）で、あなたのウラオモテタイプとあるある、恋愛傾向、相性がわかる性格診断。">
+<meta property="og:url" content="https://uraomote-shindan.jp/">
+<meta property="og:image" content="https://uraomote-shindan.jp/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='24' cy='32' r='20' fill='%23ffc21a'/%3E%3Ccircle cx='40' cy='32' r='20' fill='%23ff3b6b' fill-opacity='.9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
+<style>
+/*
+VOICE: ポップで軽快、TikTokの字幕みたいに短く言い切る
+IDEA: お面とその下の素顔。外の顔をめくると中の顔がのぞく
+PICTURE: 大きな外の顔の丸と、その後ろからのぞく中の顔の丸。12タイプを順に入れ替える
+COLOUR and TYPE: 深い藍の地に7色の顔（陽=黄、ツン=青、ふわ=ピンク、陰=すみれ、デレ=赤、病み=ラベンダー、毒=ライム）。M PLUS Rounded 1c
+LAYOUT: スマホ1カラム。ヒーロー→7つの顔→12タイプ→診断→結果
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fff7ee,#16112b);--ink:light-dark(#1e1633,#f4efff);--sub:light-dark(#5b5275,#b9b0d6);
+--card:light-dark(#ffffff,#221a3f);--line:light-dark(#eadfd2,#3a3061);--hero:#241a4a;--acc:#ff3b6b;
+--yo:#ffc21a;--tsun:#2f8cff;--fuwa:#ff9ec7;--in:#7a6cf0;--dere:#ff3b6b;--yami:#a99cf2;--doku:#7ad63b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(26px,6vw,38px);margin-bottom:8px}
+h3{font-size:19px}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.band{padding:clamp(36px,6vw,72px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+.lead{color:var(--sub);margin-bottom:22px}
+/* hero */
+.hero{background:var(--hero);color:#fff;padding-top:28px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:18px;justify-items:center;text-align:center}
+.logo{font-size:15px;font-weight:800;letter-spacing:.05em;opacity:.85}
+.hero h1{font-size:clamp(40px,11vw,68px)}
+.hero h1 b{color:var(--yo)}.hero h1 i{font-style:normal;color:var(--fuwa)}
+.catch{font-size:clamp(17px,4.4vw,21px);font-weight:700}
+.hero .wrap{position:relative;z-index:1}
+.marq{position:absolute;inset:0;display:grid;align-content:center;pointer-events:none;z-index:0;overflow:hidden}
+.marq div{white-space:nowrap;font:400 clamp(84px,19vw,150px)/1.05 "Dela Gothic One",sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.12);animation:mq 36s linear infinite;width:max-content}
+.marq div:nth-child(2){animation-direction:reverse;-webkit-text-stroke-color:rgba(255,194,26,.2)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.stage{width:100%;display:grid;place-items:center;perspective:1100px;padding:20px 0 6px;position:relative}
+.stage::before{content:"";position:absolute;width:min(92vw,400px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--glow,#ff3b6b),transparent);opacity:.6;filter:blur(8px);transition:background .6s}
+.tilt{transform-style:preserve-3d;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotateX(7deg) rotateY(-12deg) translateY(0)}50%{transform:rotateX(-5deg) rotateY(12deg) translateY(-8px)}}
+.card{all:unset;display:block;cursor:pointer;width:min(62vw,236px);aspect-ratio:5/7;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.7,-.25,.3,1.25)}
+.card.flip{transform:rotateY(180deg)}
+.card:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:20px}
+.side{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;padding:14px 14px 18px;text-align:center;box-shadow:0 26px 50px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.4)}
+.front{background:repeating-linear-gradient(135deg,rgba(0,0,0,.08) 0 5px,transparent 5px 13px),var(--c);color:#120c24}
+.back{transform:rotateY(180deg);background:radial-gradient(130% 85% at 50% 0%,color-mix(in srgb,var(--c) 38%,#0d0820),#0d0820 72%);color:var(--c);box-shadow:0 26px 50px rgba(0,0,0,.5),inset 0 0 0 2px var(--c),inset 0 0 30px color-mix(in srgb,var(--c) 40%,transparent)}
+.side::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.6) 44%,rgba(120,230,255,.4) 50%,rgba(255,120,220,.35) 56%,transparent 70%);background-size:260% 100%;mix-blend-mode:overlay;animation:holo 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes holo{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.tag{justify-self:stretch;display:flex;justify-content:space-between;align-items:baseline;font:400 13px/1 "Dela Gothic One",sans-serif}
+.tag small{font:800 12px/1 "M PLUS Rounded 1c",sans-serif}
+.glyph{width:46%;align-self:center;fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.back .glyph{filter:drop-shadow(0 0 6px var(--c))}
+.big{font:400 62px/1.05 "Dela Gothic One",sans-serif}
+.big.one{font-size:84px}
+.back .big{color:#fff;text-shadow:0 0 6px var(--c),0 0 22px var(--c)}
+.sub{font-size:12px;font-weight:800;margin-top:6px;line-height:1.35;opacity:.85}
+.stamp{display:grid;justify-items:center;gap:2px;min-height:100px;margin:0}
+.stamp .mini{font-size:14px;font-weight:800;opacity:.85}
+.stamp .mini i{font-style:normal;display:inline-block;padding:1px 10px;border-radius:99px;color:#120c24}
+.glitch{position:relative;font:400 clamp(46px,12vw,64px)/1.15 "Dela Gothic One",sans-serif;color:#fff}
+.glitch.wait{color:rgba(255,255,255,.28)}
+.glitch.on{animation:stampin .45s cubic-bezier(.2,1.6,.4,1)}
+.glitch.on::before,.glitch.on::after{content:attr(data-t);position:absolute;inset:0;opacity:0;mix-blend-mode:screen}
+.glitch.on::before{color:#2ff3ff;animation:gl1 .55s steps(3) 1}
+.glitch.on::after{color:#ff2fa8;animation:gl2 .55s steps(3) 1}
+@keyframes stampin{from{transform:scale(.6)}to{transform:scale(1)}}
+@keyframes gl1{0%{opacity:1;transform:translate(-7px,2px);clip-path:inset(0 0 55% 0)}50%{opacity:1;transform:translate(6px,-2px);clip-path:inset(40% 0 10% 0)}100%{opacity:0;transform:none}}
+@keyframes gl2{0%{opacity:1;transform:translate(7px,-2px);clip-path:inset(50% 0 0 0)}50%{opacity:1;transform:translate(-6px,2px);clip-path:inset(0 0 45% 0)}100%{opacity:0;transform:none}}
+.tapnote{font-size:12px;opacity:.6;margin-top:-4px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+.btn{border:0;border-radius:99px;padding:14px 26px;min-height:52px;font-weight:800;font-size:18px;background:var(--acc);color:#fff;box-shadow:0 5px 0 #b3123d}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b3123d}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2.5px currentColor}
+.hero .note{font-size:13px;opacity:.75}
+/* faces explainer */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+#faces{background:radial-gradient(120% 60% at 100% 0%,#3a1f66,transparent 60%),#0d0820;color:#fff}
+#faces .wrap{max-width:760px}
+#faces h2{font:400 clamp(26px,7vw,40px)/1.2 "Dela Gothic One",sans-serif;margin:0 0 8px}
+.fz-kick{display:block;font:400 12px/1 "Dela Gothic One",sans-serif;opacity:.6;margin-bottom:8px;letter-spacing:.08em}
+.fz-lead{font-size:14px;color:#cfc6ee;margin:0 0 18px;line-height:1.6}
+.fz-grid{display:grid;gap:10px}
+.fz-out{grid-template-columns:repeat(2,1fr)}
+.fz-in{grid-template-columns:repeat(3,1fr);gap:8px}
+@media (min-width:640px){.fz-out{grid-template-columns:repeat(4,1fr)}.fz-in{gap:10px}}
+.fz-card{border-radius:16px;overflow:hidden;background:#150f2e;box-shadow:inset 0 0 0 1.5px var(--c)}
+.fz-card .chr{display:block;width:100%;height:auto;aspect-ratio:5/6;filter:none}
+.fz-t{padding:8px 10px 12px}
+.fz-t b{display:block;font:400 24px/1.1 "Dela Gothic One",sans-serif;color:var(--c)}
+.fz-t small{display:block;font-size:12px;line-height:1.45;color:#ddd5f5;margin-top:4px}
+.fz-in .fz-t b{font-size:18px}
+.fz-in .fz-t small{font-size:11px}
+.fz-x{display:flex;align-items:center;gap:10px;margin:18px 0 12px;font:400 14px/1 "Dela Gothic One",sans-serif;color:#ffc21a}
+.fz-x::before,.fz-x::after{content:"";flex:1;height:1px;background:#3a3168}
+.fz-tip{margin-top:18px;border-radius:14px;padding:12px 14px;background:linear-gradient(90deg,#2f8cff33,#7a6cf033);font-size:13px;line-height:1.55}
+.fz-tip b{font:400 17px/1.3 "Dela Gothic One",sans-serif;display:block;margin-bottom:2px}
+.face-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.face-row:first-of-type{border-top:0}
+.face-row .chr{width:58px;height:70px;flex:none;filter:drop-shadow(0 6px 10px rgba(13,8,32,.35))}
+.face-row b{font-size:18px}
+.face-row small{display:block;color:var(--sub);font-size:14px;line-height:1.45}
+.tip{margin-top:12px;font-size:14px;color:var(--sub)}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tcard{border:2px solid var(--line);background:var(--card);border-radius:20px;padding:12px 10px 14px;text-align:center;display:grid;gap:4px;justify-items:center}
+.tcard .chr{width:min(100%,128px);height:auto;aspect-ratio:5/6;transition:transform .25s}.tcard:hover .chr,.tcard:focus-visible .chr{transform:translateY(-4px) rotate(-2deg)}
+.chr{filter:drop-shadow(0 10px 16px rgba(13,8,32,.35))}
+.tcard b{font-size:20px}
+.tcard small{font-size:13px;line-height:1.4;color:var(--sub)}
+.tcard:hover{border-color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px 3px 4px;border-radius:99px;background:var(--card);border:1.5px solid var(--line)}
+.chip i{width:16px;height:16px;border-radius:50%;display:inline-block}
+/* quiz */
+#quiz{display:none}
+#quiz.on{display:block}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-weight:700}
+.phase{padding:3px 12px;border-radius:99px;font-size:14px;color:#1e1633}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:22px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--yo),var(--acc));border-radius:99px;transition:width .3s}
+.qtext{font-size:clamp(21px,5.4vw,27px);margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2.5px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px;min-height:56px;font-size:17px;font-weight:700;line-height:1.45}
+.opt:hover{border-color:var(--acc)}
+.opt.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.qnav{display:flex;justify-content:space-between;margin-top:16px}
+.link{background:none;border:0;padding:10px 4px;min-height:44px;color:var(--sub);font-weight:700;text-decoration:underline}
+/* result */
+#result{display:none}
+#result.on{display:block}
+.rhead{display:grid;justify-items:center;text-align:center;gap:6px;padding:26px 16px 22px;border-radius:28px;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.rhead .chr{width:min(64vw,210px);height:auto;aspect-ratio:5/6;filter:drop-shadow(0 16px 30px rgba(0,0,0,.5))}
+.rhead .kicker{font-weight:700;font-size:15px}
+.rhead h2{font-size:clamp(46px,13vw,72px);margin:0}
+.rhead .one{font-size:19px;font-weight:800}
+.pair{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pair span{padding:4px 12px;border-radius:99px;font-size:14px;font-weight:700;color:#120c24}
+.sec{margin-top:16px}
+.sec h3{margin-bottom:10px}
+.aru{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.aru li{border-left:5px solid var(--c1);padding:2px 0 2px 12px}
+.aru li span{display:block;color:var(--sub);font-size:15px}
+.aru li span::before{content:"→ "}
+.trait{display:grid;gap:10px}
+.trait div{display:grid;grid-template-columns:4.5em 1fr;gap:8px}
+.trait dt,.trait b{font-weight:800}
+.meter{display:grid;grid-template-columns:3.4em 1fr 1.6em;gap:8px;align-items:center;font-size:15px;font-weight:700;margin:6px 0}
+.meter .m{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter .m div{height:100%;border-radius:99px}
+.meter em{font-style:normal;text-align:right}
+.compat{display:grid;gap:10px}
+.crow{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.crow:first-child{border-top:0}
+.mark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;color:#1e1633}
+.crow small{display:block;color:var(--sub);font-size:14px}
+.share textarea{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);color:var(--ink);resize:vertical;min-height:96px}
+.share .cta{justify-content:flex-start;margin-top:10px}
+.share .btn{font-size:16px;padding:10px 20px;min-height:46px}
+.copied{font-size:14px;color:var(--sub);min-height:1.4em;margin-top:6px}
+footer{text-align:center;font-size:13px;color:var(--sub);padding:28px 16px 40px}
+@media(prefers-reduced-motion:reduce){.marq div,.tilt,.side::after,.glitch.on,.glitch.on::before,.glitch.on::after{animation:none}.card{transition:none}.bar>div{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="marq" aria-hidden="true"><div>URAOMOTE ウラオモテ URAOMOTE ウラオモテ URAOMOTE ウラオモテ URAOMOTE ウラオモテ URAOMOTE ウラオモテ URAOMOTE ウラオモテ URAOMOTE ウラオモテ URAOMOTE ウラオモテ </div><div>オモテ ウラ OMOTE URA オモテ ウラ OMOTE URA オモテ ウラ OMOTE URA オモテ ウラ OMOTE URA オモテ ウラ OMOTE URA オモテ ウラ OMOTE URA オモテ ウラ OMOTE URA オモテ ウラ OMOTE URA </div></div>
+  <div class="wrap">
+    <div class="logo">URAOMOTE CHECK</div>
+    <h1><b>ウラ</b><i>オモテ</i>診断</h1>
+    <p class="catch">あなたの外の顔と中の顔、ギャップはどれ？</p>
+    <div class="stage"><div class="tilt"><button class="card" id="card" aria-label="カードをめくって中の顔を見る"><div class="side front" id="cFront"></div><div class="side back" id="cBack"></div></button></div></div>
+    <p class="stamp" id="heroFormula" aria-live="off"></p>
+    <p class="tapnote">カードをタップすると、めくれます</p>
+    <p>人に見せてる「外の顔」4つ × 心の中にいる「中の顔」3つ。<br>組み合わせで12タイプに分かれます。</p>
+    <div class="cta">
+      <button class="btn" data-start="full">診断スタート（16問）</button>
+      <button class="btn ghost" data-start="quick">10秒診断（2問）</button>
+    </div>
+    <p class="note">登録なし・無料。答えはどこにも送信されません。</p>
+  </div>
+</header>
+
+<main>
+<section class="band" id="quiz" aria-live="polite">
+  <div class="wrap" style="max-width:640px">
+    <div class="qtop"><span class="phase" id="qPhase"></span><span id="qCount"></span></div>
+    <div class="bar"><div id="qBar"></div></div>
+    <h2 class="qtext" id="qText"></h2>
+    <div class="opts" id="qOpts"></div>
+    <div class="qnav"><button class="link" id="qBack">ひとつ戻る</button><button class="link" id="qQuit">やめる</button></div>
+  </div>
+</section>
+
+<section class="band" id="result">
+  <div class="wrap" style="max-width:720px" id="resBody"></div>
+</section>
+
+<section class="band" id="faces">
+  <div class="wrap">
+    <span class="fz-kick">7 FACES</span>
+    <h2>顔は7つ。<br>外に4つ、中に3つ。</h2>
+    <p class="fz-lead">まわりに見せてる「外の顔」と、心の中にいる「中の顔」。組み合わせで12タイプ。陽×毒なら陽毒、ツン×デレならツンデレ。</p>
+    <div class="fz-grid fz-out" id="outList"></div>
+    <div class="fz-x">× 中の顔 ×</div>
+    <div class="fz-grid fz-in" id="inList"></div>
+    <div class="fz-tip"><b>ツンは塩、陰は透明。</b>どちらもおとなしい側。ツンは話しかけても塩対応、陰はそもそも気づかれない。</div>
+  </div>
+</section>
+
+<section class="band" id="types">
+  <div class="wrap">
+    <h2>12タイプ一覧</h2>
+    <p class="lead">顔の左半分の仮面が外の顔、右半分の素顔が中の顔。タップすると詳しく見られます。</p>
+    <div class="legend" id="legend"></div>
+    <div class="grid" id="typeGrid"></div>
+    <div class="cta" style="margin-top:26px"><button class="btn" data-start="full">自分のタイプを診断する</button></div>
+  </div>
+</section>
+</main>
+<footer>ウラオモテ診断 ・ 診断結果はエンタメとしてお楽しみください</footer>
+
+<script>
+{
+const OUT=['陽','ツン','ふわ','陰'], INN=['デレ','病み','毒'];
+const COL={陽:'#ffc21a',ツン:'#2f8cff',ふわ:'#ff9ec7',陰:'#7a6cf0',デレ:'#ff3b6b',病み:'#a99cf2',毒:'#7ad63b'};
+const FACE_INFO={
+ 陽:['明るい人気者、場の中心','自分から話しかける、盛り上げる'],
+ ツン:['クールでそっけない','輪の中にはいるけど、反応が塩'],
+ ふわ:['ゆるくて優しい癒し系','誰にでもニコニコ、怒らなそう'],
+ 陰:['静かで目立たない','そもそも輪の端にいて、気配が薄い'],
+ デレ:['好きな人に甘えたい、かまってほしい'],
+ 病み:['考えすぎて沈む、ひとり反省会が止まらない'],
+ 毒:['心の中のツッコミと本音が辛口']};
+
+const T={
+陽デレ:{one:'外では人気者、家では甘えん坊',aru:[['飲み会で一番盛り上げてたのに、帰り道で「今日楽しかったね」と即LINEする','楽しい時間が終わるのが寂しい'],['友達は多いのに、長電話するのは決まった1人だけ','本当に甘えられる相手はごく少数'],['返信が爆速で、スタンプ多め','かまってほしい気持ちを明るさで包んでる'],['恋人の前だと声が1段高くなり、語尾が伸びる','外の「しっかり人気者」を家で脱いでる'],['ひとりの休日が続くと、急に予定を詰め込む','ひとりの時間が長いと不安になる']],str:'誰とでも仲良くなれて、好きな人には愛情をまっすぐ出せる。',weak:'寂しがりで、相手が忙しいとすねる。外と家のテンション差に相手が驚く。',love:'付き合うとベタベタ。毎日連絡したい派で、記念日はしっかり祝う。'},
+陽病み:{one:'誰より笑ってるのに、夜ひとりで沈む',aru:[['集まりでは誰よりはしゃぐのに、帰宅後は電気もつけずにベッドに倒れる','人前の明るさで電池を使い切ってる'],['「大丈夫？」と聞かれると反射で「全然大丈夫！」と返す','弱さを見せるのが苦手'],['深夜に意味深なストーリーを上げて、朝に消す','気づいてほしい、でも心配はされたくない'],['場が静かになると自分のせいな気がして、無理に話題をふる','場の空気を自分の責任だと思いがち'],['楽しかった日の夜ほど、なぜか虚しくなる','「みんなの前の自分」と本当の自分の差に疲れてる']],str:'空気を読んで場を明るくできる。人の痛みに気づける優しさがある。',weak:'頼るのが下手で、限界まで笑ってしまう。',love:'最初は「楽しい人」として好かれる。深夜の素顔を受け止めてくれる人に一気に落ちる。'},
+陽毒:{one:'ニコニコしながら心の中でツッコんでる',aru:[['誰の話にも「えーすごい！」と返しつつ、心の中で「それ3回目」とツッコんでる','観察力が高く、本音は別にある'],['仲いい人にだけ、帰り道で今日のツッコミを全部ぶちまける','本音を出せる相手を選んでる'],['グループLINEではスタンプ担当、個チャでは辛口','場と相手で顔を使い分けるのがうまい'],['自分のスベりもすぐ笑いに変える','何でもネタにできる余裕がある'],['たまに本音が口から漏れて、なぜかウケる','毒をユーモアに変えるセンスがある']],str:'ユーモアと観察力。場を壊さずに本音を笑いに変えられる。',weak:'「何考えてるかわからない」と言われがち。漏れた一言が刺さりすぎることも。',love:'好きな人ほどいじる。いじり合える関係が一番の愛情表現。'},
+ツンデレ:{one:'そっけないのに好きな人にだけ甘い',aru:[['「別に」「ふーん」が口ぐせなのに、相手の好きなものは全部覚えてる','興味ないフリが愛情表現'],['誕生日に「たまたま見つけた」とプレゼントを渡す','照れくさくて理由をつけたくなる'],['既読はすぐつけるけど、返信は少し間をあける','食いつきすぎだと思われたくない'],['二人きりになると急に口数が増える','人前で甘い顔を見せたくないだけ'],['褒められると「うるさい」と言いながら顔がゆるむ','本当はめちゃくちゃうれしい']],str:'心を開いた相手には一途で深い愛情。口より行動で示す。',weak:'素直になれず誤解されやすい。照れ隠しの塩対応で損をする。',love:'好きになるほどそっけなくなる逆転現象。付き合うと別人レベルで甘い。'},
+ツン病み:{one:'平気な顔して、実は一言でずっと考え込んでる',aru:[['何を言われても「ふーん」と流すのに、その夜その一言を10回思い出す','傷ついても顔に出さないだけ'],['相談に乗るのは得意、するのは無理','弱い自分を見せるのが怖い'],['「気にしてない」と言いながら、トーク画面を何度も開く','平気なフリで不安を隠してる'],['怒ってるか聞かれると「怒ってない」と即答する','気持ちを言葉にするのが苦手'],['返信を5回書き直して、結局「了解」だけ送る','考えすぎて最後は短くなる']],str:'冷静で取り乱さない。人の言葉を大事に受け取る繊細さがある。',weak:'ため込んで限界で爆発しがち。強がって助けを求めない。',love:'平気なフリして実はヤキモチ焼き。安心させてくれる人の前でだけ鎧を脱げる。'},
+ツン毒:{one:'そっけない顔の下で、全員を辛口採点してる',aru:[['興味なさそうにスマホを見てるのに、話の矛盾に一番に気づく','無関心に見えて実は全部見てる'],['感想を聞かれると「普通」とだけ言う（脳内では5段階評価済み）','評価の基準が高い'],['褒めるのは年に数回、でもその一言が重い','お世辞を言わないぶん本音に重みがある'],['遠回しな話に「で、結論は？」と聞く','効率と本質を重視する'],['たまに口を開くと核心を突きすぎて場が凍る','正直すぎて手加減が苦手']],str:'判断がブレない。本質を見抜く目と、嘘のない言葉。',weak:'冷たく見られがち。言い方がきつくて誤解される。',love:'甘い言葉は少ないけど、相手のために本気で動く。認めた相手には辛口のまま一途。'},
+ふわデレ:{one:'誰にでも優しいのに、本命の前でだけ独占欲が出る',aru:[['誰にでもニコニコなのに、本命が他の人と話してるとそわそわする','平等に優しいぶん、特別扱いされたい気持ちは強い'],['二人きりになると距離が近くなり、袖をつかむ','言葉よりスキンシップで気持ちを伝える'],['「なんでもいいよ」が口ぐせなのに、恋人の予定だけは全部把握してる','こだわりは好きな人に一点集中'],['寝る前の「おやすみ」は欠かさない','つながってる安心がほしい'],['お揃いグッズやぬいぐるみが増えがち','かわいいもので気持ちを形にする']],str:'包容力と安心感。そばにいるだけで空気がやわらぐ。',weak:'本命にだけ重くなる。断るのが苦手で抱え込みがち。',love:'甘え上手で甘やかし上手。付き合うと甘さも独占欲も倍になる。'},
+ふわ病み:{one:'いつもニコニコ、実は傷つきやすい',aru:[['頼まれると断れず、あとでひとりで疲れ果てる','嫌われるのが怖い'],['何気ない一言に笑って返しつつ、帰ってから泣く','その場では傷ついたことを隠す'],['返信に「！」や絵文字がないと、怒らせたかなと不安になる','相手の温度に敏感'],['自分が悪くなくても「ごめんね」と言う','丸く収まるなら自分が引く'],['みんなの誕生日は覚えてるのに、自分の話はほとんどしない','人を優先して自分を後回しにする']],str:'共感力がとても高く、人の気持ちに寄り添える。',weak:'自分をすり減らしがち。限界を超えるまで周りに気づかれない。',love:'相手に尽くすタイプ。言葉で愛情をくれる人、安心させてくれる人と相性がいい。'},
+ふわ毒:{one:'見た目ゆるふわ、口を開けば毒舌',aru:[['ほんわか笑顔で「それ、ダサくない？」と言う','悪気なく本音が出る'],['癒し系と言われるのに、親友の評価は「一番口が悪い」','見た目と中身の差が12タイプでトップクラス'],['甘い声で正論を言う','やわらかく見えて芯は強い'],['好きなものには語彙が爆発、苦手なものは一言でとどめ','好き嫌いがはっきりしてる'],['その場は「ふふっ」で流して、あとで全部ネタにする','毒を笑いに変えて発散する']],str:'言いにくいことをやわらかく言える。ギャップで一気に人を惹きつける。',weak:'見た目で油断させてから刺すので、ダメージが倍。悪気がないぶん反省も薄め。',love:'甘えながらいじるタイプ。毒舌を笑ってくれる人とは最強カップルになる。'},
+陰デレ:{one:'目立たないのに、心を許した人にはべったり',aru:[['学校や職場では空気なのに、仲いい人とは毎日長文LINE','心を開くまで時間がかかるぶん、開いたら一直線'],['大人数の遊びは断るけど、二人なら即OK','狭く深い関係が好き'],['好きな人の好きな曲を、こっそり全部聴いてる','表に出さずに相手に近づこうとする'],['心を許した相手にだけ、急に冗談やわがままが増える','安心できる場所でだけ素が出る'],['誘われると「いいの？」と確認する','自分が求められてるか不安']],str:'信頼した人をとことん大事にする。一途で裏切らない。',weak:'心を開くまでが長い。依存しがちで、相手の交友関係にさみしくなる。',love:'好きになるまでは誰にも気づかれない。付き合うと甘え方が別人。'},
+陰病み:{one:'気配ゼロなのに、脳内では自分が主役のひとり反省会',gap:'外からは「何も気にしてなさそうな静かな人」に見える。でも頭の中では、誰も見てないのに全員に見られてる前提で、自分の言動を延々と振り返ってる。外の存在感ゼロと中の自意識MAXの差が、このタイプのギャップ。',aru:[['誰も覚えてない自分の発言を、3年後に思い出して布団で叫ぶ','自意識がずっとフル稼働'],['発言する前に、頭の中で5回リハーサルする','失敗したくない気持ちが強い'],['目立たないようにしてるのに「今の変に思われた？」とずっと気にしてる','見られてないのに見られてる前提で生きてる'],['お店で「すみません」が届かず、注文をあきらめる','もう一回言う勇気と恥ずかしさの間で揺れる'],['夜中に急に過去の黒歴史がフラッシュバックする','振り返りが止まらない']],str:'慎重で思慮深い。人の気持ちや場の空気を誰より細かく考えられる。',weak:'考えすぎて動けない。自分にだけめちゃくちゃ厳しい。',love:'好きな人との会話を一言一句再生して反省する。「気にしすぎだよ」と笑ってくれる人に救われる。'},
+陰毒:{one:'黙って見てるけど、心の中の実況が一番辛口',aru:[['会話にはほぼ入らないのに、全員の人間関係を把握してる','観察力がずば抜けてる'],['鍵垢やメモアプリに本音を書きためてる','口に出さない毒の行き場がある'],['親友の前でだけ「今日の〇〇さぁ」と実況解説が始まる','信頼した相手にだけ毒を見せる'],['ドラマや映画の感想が一番鋭い','物事を冷静に分析するクセ'],['誘いを断る理由がいつも絶妙にもっともらしい','頭の回転が速い']],str:'冷静な観察眼と分析力。人の本質を見抜く。',weak:'本音を言わないぶん、ため込む。斜に構えて見られやすい。',love:'好きな人のことも細かく観察してる。心を許すと、毒舌まじりの実況で一番笑わせてくれる。'}};
+
+// 中の顔の相性（設定資料の表）。印は表の「関係」「動画での言い方」から付けたもの
+const PAIR={
+ 'デレ|毒':['◎','甘える人とツッコむ人','漫才みたいで長続きするペア'],
+ 'デレ|病み':['◎','不安を愛情で埋める','最高の安心ペア。ただし依存に注意'],
+ '毒|病み':['✕','正論が刺さりすぎる','一番すれ違いやすいペア'],
+ 'デレ|デレ':['○','甘え合い','甘すぎて周りが胸焼け'],
+ '病み|病み':['△','気持ちがわかり合える','二人で沈むと浮上できない'],
+ '毒|毒':['○','本音で話せる','悪口トークが盛り上がりすぎる']};
+const pairOf=(a,b)=>PAIR[a+'|'+b]||PAIR[b+'|'+a];
+const RANK={'◎':0,'○':1,'△':2,'✕':3};
+
+const Q=[
+ {p:'out',t:'初対面が多い飲み会。あなたはだいたい？',o:[['気づいたら乾杯の音頭をとってる','陽'],['話しかけられたら答える。自分からはいかない','ツン'],['ニコニコ相づち担当で、取り分けもしがち','ふわ'],['端の席で、気配を消して様子を見てる','陰']]},
+ {p:'out',t:'友達があなたを紹介するときの一言は？',o:[['「いるだけで場が明るくなる」','陽'],['「クールだけど、悪いやつじゃない」','ツン'],['「めっちゃ優しい、癒し」','ふわ'],['「静かだけど、話すとおもしろい」','陰']]},
+ {p:'out',t:'知らない人に道を聞かれた。',o:[['途中まで一緒に歩いて、雑談までする','陽'],['最短ルートだけ簡潔に教える','ツン'],['笑顔で丁寧に、ちょっと迷いながら教える','ふわ'],['そもそもあまり話しかけられない','陰']]},
+ {p:'out',t:'初めて会った人によく言われるのは？',o:[['「話しやすい！」','陽'],['「最初こわかった」','ツン'],['「怒ったことなさそう」','ふわ'],['「いたの気づかなかった」','陰']]},
+ {p:'out',t:'グループLINEでのあなたは？',o:[['話題をふる・盛り上げる係','陽'],['必要なことだけ短く返す','ツン'],['スタンプと「いいね〜」で場をなごませる','ふわ'],['読むだけ。たまに一言','陰']]},
+ {p:'out',t:'集合写真での立ち位置は？',o:[['真ん中か、前のほうで変顔','陽'],['端で真顔、ピースはしない','ツン'],['誰かの横でにっこりピース','ふわ'],['後ろの列で半分隠れてる','陰']]},
+ {p:'out',t:'ちょっと苦手な人に話しかけられたら？',o:[['苦手でも明るく返して、なんとなく盛り上げる','陽'],['一言で返して会話を終わらせる','ツン'],['ニコニコ聞いて、最後までつきあってしまう','ふわ'],['うまくフェードアウトして、気づいたらいない','陰']]},
+ {p:'out',t:'授業や会議で「何か意見ある人？」',o:[['とりあえず手を挙げて場をつなぐ','陽'],['指されたら短く的確に言う','ツン'],['周りの意見に「いいと思う〜」と乗る','ふわ'],['意見はあるけど、目が合わないようにする','陰']]},
+ {p:'in',t:'好きな人から3時間返信がない。頭の中は？',o:[['早く話したくて、何回もスマホを見る','デレ'],['何か嫌われることしたか、さかのぼって考える','病み'],['「既読つけて放置とは、なかなかやるな」と採点','毒']]},
+ {p:'in',t:'家に帰ってひとりになった瞬間は？',o:[['誰かと電話したくなる','デレ'],['今日の自分の発言を振り返り始める','病み'],['今日あったことに脳内でツッコミを入れる','毒']]},
+ {p:'in',t:'友達の自慢話が長い。',o:[['「すごーい」と聞きつつ、自分もかまってほしくなる','デレ'],['自分と比べて、ちょっと落ち込む','病み'],['「その話、3回目」と心の中でカウント','毒']]},
+ {p:'in',t:'心を許した人の前でだけ出る自分は？',o:[['甘えん坊になる','デレ'],['弱音や不安を全部話す','病み'],['本音と辛口がとまらない','毒']]},
+ {p:'in',t:'寝る前のスマホでやりがちなのは？',o:[['好きな人とのトーク画面を見返す','デレ'],['昔の自分の投稿を見て恥ずかしくなる','病み'],['人の投稿にひとりでツッコミながらスクロール','毒']]},
+ {p:'in',t:'理想の休日は？',o:[['大好きな人とくっついてゴロゴロ','デレ'],['ひとりで音楽を聴きながら、考えごとに浸る','病み'],['友達とカフェで、最近あったことを辛口トーク','毒']]},
+ {p:'in',t:'怒られたあと、心の中では？',o:[['早く仲直りして、優しくしてほしい','デレ'],['自分はダメだと何日も引きずる','病み'],['「言い方ってものがあるでしょ」と反論してる','毒']]},
+ {p:'in',t:'あなたの心の声に一番近いのは？',o:[['「かまって」','デレ'],['「大丈夫かな」','病み'],['「いや、それはない」','毒']]}];
+
+// 判定: 最多 → 同点なら決め手質問 → それでも外れたら後ろの質問から
+function decide(ans,keys,keyIdx){
+  const c={};keys.forEach(k=>c[k]=0);ans.forEach(a=>c[a]++);
+  const max=Math.max(...keys.map(k=>c[k]));
+  const tied=keys.filter(k=>c[k]===max);
+  if(tied.length===1)return{pick:tied[0],c};
+  if(tied.includes(ans[keyIdx]))return{pick:ans[keyIdx],c};
+  for(let i=ans.length-1;i>=0;i--)if(tied.includes(ans[i]))return{pick:ans[i],c};
+}
+function judge(a){
+  const o=decide(a.slice(0,8),OUT,3),n=decide(a.slice(8,16),INN,3);
+  return{out:o.pick,inn:n.pick,oc:o.c,ic:n.c};
+}
+
+/* characters: 仮面の左半分が外の顔、素顔の右半分が中の顔 */
+const A={陽:'yo',ツン:'ts',ふわ:'fw',陰:'in',デレ:'de',病み:'ya',毒:'do'};
+const LIGHT={陽:'#fff0a8',ツン:'#bfe0ff',ふわ:'#ffe2ef',陰:'#cfc8ff'};
+const DARK={陽:'#d97a00',ツン:'#1257c9',ふわ:'#e0558f',陰:'#3a2ca8'};
+const INK='#120c24';
+(function(){
+  const g=[];
+  OUT.forEach(k=>g.push(`<linearGradient id="uo-m-${A[k]}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${LIGHT[k]}"/><stop offset=".55" stop-color="${COL[k]}"/><stop offset="1" stop-color="${DARK[k]}"/></linearGradient>`));
+  [...OUT,...INN].forEach(k=>g.push(`<radialGradient id="uo-g-${A[k]}"><stop offset="0" stop-color="${COL[k]}" stop-opacity=".85"/><stop offset="1" stop-color="${COL[k]}" stop-opacity="0"/></radialGradient>`));
+  const d=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${g.join('')}
+  <linearGradient id="uo-head" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a4b96"/><stop offset=".6" stop-color="#2d2360"/><stop offset="1" stop-color="#170f33"/></linearGradient>
+  <linearGradient id="uo-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2560"/><stop offset="1" stop-color="#0a0618"/></linearGradient>
+  <linearGradient id="uo-bust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#32286a"/><stop offset="1" stop-color="#0d0820"/></linearGradient>
+  <linearGradient id="uo-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#7ef0ff" stop-opacity=".16"/><stop offset=".58" stop-color="#ff7ad9" stop-opacity=".14"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <clipPath id="uo-clip"><rect width="200" height="240" rx="22"/></clipPath>
+  <filter id="uo-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="uo-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs></svg>`;
+  document.body.insertAdjacentHTML('afterbegin',d);
+})();
+const HEAD='M100 50C128 50 143 70 143 100C143 132 125 160 100 165C75 160 57 132 57 100C57 70 72 50 100 50Z';
+const MASK='M101 49C75 49 55 68 54 98C53 129 71 157 101 167Z';
+const MIR=s=>`<g transform="translate(200 0) scale(-1 1)">${s}</g>`;
+const heartP=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-10 1-12-6-8-10S0-11 0-6C0-11 6-14 8-10S10 1 0 8Z" fill="${c}" filter="url(#uo-glow)"/>`;
+const HAIR={
+ 陽:{b:'',f:'M54 96L56 60L70 68L74 38L90 54L100 26L112 52L128 36L130 62L146 56L146 96C138 74 122 64 100 64C78 64 62 74 54 96Z'},
+ ツン:{b:'M56 100C52 64 72 42 100 42C128 42 148 62 146 100L148 120L140 100Z',f:'M54 100C54 60 78 42 104 42C130 42 148 62 146 94C140 76 132 70 124 68L132 88L110 68L98 86L92 64C76 68 62 80 54 100Z'},
+ ふわ:{b:'M46 122a14 14 0 0 1 2-30a16 16 0 0 1 12-28a18 18 0 0 1 28-16a18 18 0 0 1 28 2a16 16 0 0 1 24 20a14 14 0 0 1 8 30a12 12 0 0 1-6 24L52 146a12 12 0 0 1-6-24Z',f:'M56 94C60 66 80 54 100 54C120 54 140 66 144 94C134 80 124 78 116 86C110 74 100 72 92 84C84 74 70 78 56 94Z'},
+ 陰:{b:'M52 96C52 56 74 40 100 40C126 40 148 56 148 96L154 200L132 190L68 190L46 200Z',f:'M54 106C54 62 76 44 100 44C124 44 146 62 146 100L138 94L132 76L124 92L114 72L106 90L96 70L86 96L76 74L66 100Z'},
+ none:{b:'',f:'M58 92C58 62 76 46 100 46C124 46 142 62 142 92C134 76 120 66 100 66C80 66 66 76 58 92Z'}};
+function maskHalf(k){
+  const a=A[k],ln=k==='陰'?'#fff':INK;
+  const F={
+   陽:`<g fill="${COL[k]}" filter="url(#uo-glow)"><path d="M54 80L36 72L52 90Z"/><path d="M52 104L32 106L52 114Z"/><path d="M58 128L42 140L62 134Z"/><path d="M68 58L56 44L62 64Z"/></g>
+     <path d="M70 102Q80 90 90 102" stroke="${ln}" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="72" cy="118" rx="7" ry="3.5" fill="#ff6b3d" opacity=".55"/>
+     <path d="M101 128H78Q84 151 101 151Z" fill="${ln}"/><path d="M101 141Q92 139 88 146Q94 151 101 151Z" fill="#ff5c7a"/><path d="M84 70l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1Z" fill="#fff"/>`,
+   ツン:`<path d="M60 94L101 110M64 140L101 124" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M67 102L93 96L91 105Z" fill="${ln}"/><path d="M65 89L94 83" stroke="${ln}" stroke-width="4" stroke-linecap="round"/>
+     <path d="M83 137H101" stroke="${ln}" stroke-width="3.5" stroke-linecap="round"/><path d="M70 120l4-8 4 8-4 8Z" fill="#fff" opacity=".9"/><path d="M78 64l3-6 3 6-3 6Z" fill="#fff" opacity=".7"/>`,
+   ふわ:`<path d="M70 100Q80 109 90 100" stroke="${ln}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M69 99l-4 3M72 103l-3 4" stroke="${ln}" stroke-width="2" stroke-linecap="round"/>
+     <ellipse cx="74" cy="117" rx="8" ry="4" fill="#ff4f8b" opacity=".5"/><path d="M87 135Q94 142 101 137" stroke="${ln}" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <path d="M48 76a7 7 0 0 1 4-12a9 9 0 0 1 16-2a7 7 0 0 1 2 14Z" fill="#fff" stroke="${INK}" stroke-width="1.5"/><circle cx="66" cy="148" r="3" fill="#fff"/><circle cx="72" cy="153" r="2" fill="#fff" opacity=".8"/>`,
+   陰:`<path d="M66 68V150M76 58V160M86 52V164" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/><circle cx="82" cy="101" r="3" fill="#fff"/><path d="M90 138H101" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`};
+  return `<g${k==='陰'?' opacity=".62"':''}><path d="${MASK}" fill="${DARK[k]}" transform="translate(-3 3)"/><path d="${MASK}" fill="url(#uo-m-${a})" stroke="${INK}" stroke-width="1.5"/>
+    <path d="M68 66C76 56 88 53 97 53C86 60 77 71 73 86Z" fill="#fff" opacity=".5"/>${F[k]}</g>`;
+}
+function trueHalf(k){
+  const c=COL[k];
+  return {
+   デレ:`<path d="M108 100Q121 88 134 100Q121 110 108 100Z" fill="#0d0820" stroke="${c}" stroke-width="2.5"/><path d="M121 106c-6-4-8-7-6-10s5-2 6 0c1-2 4-3 6 0s0 6-6 10Z" fill="${c}" filter="url(#uo-glow)"/><circle cx="125" cy="97" r="1.6" fill="#fff"/>
+     <path d="M132 95l5-4M134 99l5-1" stroke="${c}" stroke-width="2" stroke-linecap="round"/><ellipse cx="124" cy="120" rx="9" ry="4" fill="${c}" opacity=".5" filter="url(#uo-glow)"/><path d="M100 139Q111 143 118 134" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" filter="url(#uo-glow)"/>`,
+   病み:`<path d="M108 101Q121 92 134 101Q121 110 108 101Z" fill="#0d0820" stroke="${c}" stroke-width="2.5"/><path d="M106 97Q121 91 136 98" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>
+     <path d="M121 102a1.5 1.5 0 1 1 2-1.5a3.5 3.5 0 1 1-5-2a5 5 0 1 1 8 4" fill="none" stroke="${c}" stroke-width="1.8" filter="url(#uo-glow)"/><path d="M110 109Q121 115 132 109" stroke="#7a5cc0" stroke-width="2.5" fill="none" opacity=".8"/>
+     <path d="M131 111q4 7 0 10q-4-3 0-10Z" fill="#9fe2ff" filter="url(#uo-glow)"/><path d="M100 141Q110 137 118 143" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" filter="url(#uo-glow)"/>`,
+   毒:`<path d="M106 102L122 92L136 99Q124 108 106 102Z" fill="#0d0820" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="122" cy="100" rx="2" ry="5" fill="${c}" filter="url(#uo-glow)"/>
+     <path d="M106 86L137 81" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="M100 140Q116 142 126 128" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" filter="url(#uo-glow)"/><path d="M111 140.5l3 7.5 3.5-7.5Z" fill="#fff"/>`}[k];
+}
+function aura(k){
+  const c=COL[k];
+  return {
+   デレ:heartP(162,56,1,c)+heartP(178,96,.7,c)+heartP(152,148,.55,c)+heartP(40,44,.5,c),
+   病み:`<path d="M146 46a8 8 0 0 1 4-14a11 11 0 0 1 20-2a8 8 0 0 1 2 16Z" fill="#2a2052" stroke="${c}" stroke-width="2" filter="url(#uo-glow)"/><g stroke="${c}" stroke-width="2" stroke-linecap="round" opacity=".75" filter="url(#uo-glow)"><path d="M152 54l-3 9M162 56l-3 9M170 52l-3 9M178 92l-3 9M156 128l-3 9M34 60l-3 9"/></g>`,
+   毒:`<g fill="none" stroke="${c}" stroke-width="2" filter="url(#uo-glow)"><circle cx="160" cy="66" r="6"/><circle cx="174" cy="90" r="4"/><circle cx="152" cy="112" r="3"/><circle cx="178" cy="128" r="2.5"/><path d="M150 166C162 154 150 144 164 134S170 114 184 110" opacity=".6"/></g>`}[k];
+}
+function frame(o,i,body){
+  return `<g clip-path="url(#uo-clip)"><rect width="200" height="240" fill="#0d0820"/><circle cx="142" cy="78" r="120" fill="url(#uo-g-${A[i]})" opacity=".75"/><circle cx="36" cy="226" r="100" fill="url(#uo-g-${A[o]})" opacity=".6"/>
+   <path d="M0 200L200 150M0 220L200 170" stroke="#fff" stroke-opacity=".05" stroke-width="10"/>${body}<rect width="200" height="240" fill="url(#uo-sheen)"/></g>
+   <rect x="1.5" y="1.5" width="197" height="237" rx="21" fill="none" stroke="${COL[i]}" stroke-opacity=".75" stroke-width="2"/>`;
+}
+function person(o,i,{hairKey,face}){
+  const h=HAIR[hairKey],rim=COL[i];
+  return `<path d="M22 240C26 198 60 180 100 178C140 180 174 198 178 240Z" fill="url(#uo-bust)"/>
+   <path d="M140 186C160 196 171 214 174 240" stroke="${rim}" stroke-width="2.5" fill="none" filter="url(#uo-glow)"/>
+   <path d="M78 182L100 214L122 182" fill="none" stroke="${COL[o]}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+   ${h.b?`<path d="${h.b}" fill="url(#uo-hair)"/>`:''}
+   <path d="M86 150h28v34c-8 6-20 6-28 0Z" fill="#1a1436"/><ellipse cx="100" cy="168" rx="30" ry="8" fill="#000" opacity=".25" filter="url(#uo-soft)"/>
+   <path d="${HEAD}" fill="url(#uo-head)"/>
+   <path d="M112 52C131 56 143 74 143 100C143 131 126 157 104 164" stroke="${rim}" stroke-width="2.5" fill="none" filter="url(#uo-glow)"/>
+   ${face}
+   <path d="${h.f}" fill="url(#uo-hair)"/><path d="M70 62Q86 50 110 52" stroke="${hairKey==='none'?rim:COL[o]}" stroke-width="3" opacity=".75" fill="none" stroke-linecap="round"/>`;
+}
+const charSVG=(o,i)=>frame(o,i,person(o,i,{hairKey:o,face:trueHalf(i)+maskHalf(o)})+aura(i));
+const badge=(o,i)=>`<svg class="chr" viewBox="0 0 200 240" role="img" aria-label="${o}${i}のキャラクター">${charSVG(o,i)}</svg>`;
+const solo=k=>{
+  const body=OUT.includes(k)
+    ?`<g transform="translate(0 8)">${maskHalf(k)}${MIR(maskHalf(k))}</g><path d="M70 196Q100 210 130 196" stroke="${COL[k]}" stroke-width="3" fill="none" opacity=".6" filter="url(#uo-glow)"/>`
+    :person(k,k,{hairKey:'none',face:trueHalf(k)+MIR(trueHalf(k))})+aura(k);
+  return `<svg class="chr" viewBox="0 0 200 240" aria-hidden="true">${frame(k,k,body)}</svg>`;
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* static sections */
+const faceCard=k=>`<div class="fz-card" style="--c:${COL[k]}">${solo(k)}<div class="fz-t"><b>${k}</b><small>${FACE_INFO[k][0]}</small></div></div>`;
+$('outList').innerHTML=OUT.map(faceCard).join('');
+$('inList').innerHTML=INN.map(faceCard).join('');
+$('legend').innerHTML=[...OUT,...INN].map(k=>`<span class="chip"><i style="background:${COL[k]}"></i>${k}</span>`).join('');
+const ALL=[];OUT.forEach(o=>INN.forEach(i=>ALL.push([o,i])));
+$('typeGrid').innerHTML=ALL.map(([o,i])=>`<button class="tcard" data-type="${o}|${i}">${badge(o,i)}<b>${o}${i}</b><small>${T[o+i].one}</small></button>`).join('');
+
+/* hero loop */
+const GLYPH={
+ 陽:'<circle cx="50" cy="50" r="17"/><path d="M50 10v10M50 80v10M10 50h10M80 50h10M22 22l7 7M71 71l7 7M78 22l-7 7M29 71l-7 7"/>',
+ ツン:'<path d="M50 8L68 42L50 92L32 42Z"/><path d="M32 42H68M50 8V92"/>',
+ ふわ:'<path d="M28 72a16 16 0 0 1 1-32a21 21 0 0 1 40-5a16 16 0 0 1 3 37Z"/>',
+ 陰:'<path d="M60 14a36 36 0 1 0 26 56a29 29 0 1 1-26-56Z"/>',
+ デレ:'<path d="M50 84C18 62 12 44 21 31c9-12 25-9 29 4c4-13 20-16 29-4c9 13 3 31-29 53Z"/>',
+ 病み:'<path d="M52 50a3 3 0 1 1-4-3a8 8 0 1 1 10 9a14 14 0 1 1-18-15a21 21 0 1 1 27 23"/>',
+ 毒:'<path d="M50 10C40 33 26 46 26 63a24 24 0 0 0 48 0c0-17-14-30-24-53Z"/><path d="M38 58l6 13 6-13 6 13 6-13"/>'};
+const sideHTML=(k,en,jp)=>`<span class="tag">${en}<small>${jp}</small></span><svg class="glyph" viewBox="0 0 100 100" aria-hidden="true">${GLYPH[k]}</svg><b class="big${k.length===1?' one':''}">${k}</b><span class="sub">${FACE_INFO[k][0]}</span>`;
+const seq=ALL.slice().sort(()=>Math.random()-.5);
+let hk=0,flipped=false,busy=false,timer=null;
+const card=$('card'),stageEl=card.closest('.stage');
+const setFront=o=>{$('cFront').style.setProperty('--c',COL[o]);$('cFront').innerHTML=sideHTML(o,'OMOTE','外の顔')};
+const setBack=i=>{$('cBack').style.setProperty('--c',COL[i]);$('cBack').innerHTML=sideHTML(i,'URA','中の顔')};
+const mini=(o,i)=>`<span class="mini"><i style="background:${COL[o]}">外 ${o}</i> × <i style="background:${i?COL[i]:'rgba(255,255,255,.25)'}">中 ${i||'？'}</i></span>`;
+function stampWait(o){$('heroFormula').innerHTML=mini(o)+`<b class="glitch wait" data-t="${o}？">${o}？</b>`;stageEl.style.setProperty('--glow',COL[o])}
+function stampFull(o,i){$('heroFormula').innerHTML=mini(o,i)+`<b class="glitch on" data-t="${o}${i}">${o}${i}</b>`;stageEl.style.setProperty('--glow',COL[i])}
+setFront(seq[0][0]);setBack(seq[0][1]);stampWait(seq[0][0]);
+function flipStep(){
+  if(busy)return;busy=true;flipped=!flipped;card.classList.toggle('flip',flipped);
+  const [o,i]=seq[hk%seq.length];
+  if(flipped){stampFull(o,i);setTimeout(()=>{hk++;setFront(seq[hk%seq.length][0]);busy=false},850)}
+  else{stampWait(o);setTimeout(()=>{setBack(i);busy=false},850)}
+}
+const auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const run=()=>{clearInterval(timer);if(auto)timer=setInterval(flipStep,2100)};
+card.addEventListener('click',()=>{flipStep();run()});
+run();
+
+/* quiz */
+let mode='full',order=[],ans=[],step=0,shuf=[];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(m){
+  mode=m;order=m==='quick'?[3,11]:Q.map((_,i)=>i);
+  ans=[];step=0;shuf=order.map(qi=>shuffle(Q[qi].o));
+  $('result').classList.remove('on');$('quiz').classList.add('on');
+  renderQ();$('quiz').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderQ(){
+  const qi=order[step],q=Q[qi],isOut=q.p==='out';
+  $('qPhase').textContent=isOut?'外の顔をチェック':'中の顔をチェック';
+  $('qPhase').style.background=isOut?'var(--yo)':'var(--yami)';
+  $('qCount').textContent=`${step+1} / ${order.length}`;
+  $('qBar').style.width=(step/order.length*100)+'%';
+  $('qText').textContent=`Q${step+1}. ${q.t}`;
+  $('qOpts').innerHTML=shuf[step].map(([txt,tag])=>`<button class="opt${ans[step]===tag?' sel':''}" data-tag="${tag}">${esc(txt)}</button>`).join('');
+  $('qBack').style.visibility=step?'visible':'hidden';
+}
+$('qOpts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b)return;
+  ans[step]=b.dataset.tag;b.classList.add('sel');
+  setTimeout(()=>{ if(step<order.length-1){step++;renderQ();$('qText').focus?.()} else finish(); },180);
+});
+$('qBack').addEventListener('click',()=>{if(step>0){step--;renderQ()}});
+$('qQuit').addEventListener('click',()=>{$('quiz').classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})});
+
+function finish(){
+  $('qBar').style.width='100%';
+  let r;
+  if(mode==='quick')r={out:ans[0],inn:ans[1]};
+  else r=judge(ans);
+  try{localStorage.setItem('uraomote-last',JSON.stringify({out:r.out,inn:r.inn}))}catch(e){}
+  showResult(r.out,r.inn,mode==='quick'?'quick':'full',r);
+}
+
+function meters(keys,c,n){
+  return keys.map(k=>`<div class="meter"><span>${k}</span><div class="m"><div style="width:${c[k]/n*100}%;background:${COL[k]}"></div></div><em>${c[k]}</em></div>`).join('');
+}
+function showResult(o,i,kind,r){
+  const name=o+i,d=T[name];
+  const comp=INN.map(k=>({k,p:pairOf(i,k)})).sort((a,b)=>RANK[a.p[0]]-RANK[b.p[0]]);
+  const who=k=>OUT.map(x=>x+k).join('・');
+  const kicker=kind==='type'?'タイプ紹介':kind==='quick'?'10秒診断の結果':'あなたのウラオモテタイプは';
+  const share=`私のウラオモテタイプは【${name}】\n外の顔「${o}」× 中の顔「${i}」\n${d.one}\n#ウラオモテ診断`;
+  $('resBody').innerHTML=`
+  <div class="rhead" style="background:radial-gradient(circle at 85% 8%,${COL[i]}66,transparent 55%),radial-gradient(circle at 8% 95%,${COL[o]}55,transparent 55%),#0d0820">
+    <span class="kicker">${kicker}</span>${badge(o,i)}<h2>${name}</h2><p class="one">${d.one}</p>
+    <div class="pair"><span style="background:${COL[o]}">外の顔 ${o}：${FACE_INFO[o][0]}</span><span style="background:${COL[i]}">中の顔 ${i}：${FACE_INFO[i][0]}</span></div>
+  </div>
+  ${d.gap?`<div class="box sec" style="--c1:${COL[o]}"><h3>このタイプのギャップ</h3><p>${d.gap}</p></div>`:''}
+  ${r&&r.oc?`<div class="box sec"><h3>あなたの答えの内訳</h3><p class="lead" style="margin-bottom:6px">外の顔（8問）</p>${meters(OUT,r.oc,8)}<p class="lead" style="margin:12px 0 6px">中の顔（8問）</p>${meters(INN,r.ic,8)}</div>`:''}
+  <div class="box sec" style="--c1:${COL[i]}"><h3>${name}あるある</h3><ul class="aru">${d.aru.map(([a,b])=>`<li>${a}<span>${b}</span></li>`).join('')}</ul></div>
+  <div class="box sec"><h3>タイプの特徴</h3><div class="trait"><div><b>強み</b><p>${d.str}</p></div><div><b>弱点</b><p>${d.weak}</p></div><div><b>恋愛</b><p>${d.love}</p></div></div></div>
+  <div class="box sec"><h3>相性（中の顔の組み合わせで見る）</h3><div class="compat">${comp.map(({k,p})=>`<div class="crow"><span class="mark" style="background:${COL[k]}">${p[0]}</span><div><b>${i} × ${k}：${p[1]}</b><small>${p[2]}</small><small>相手は ${who(k)}</small></div></div>`).join('')}</div></div>
+  <div class="box sec share"><h3>結果をシェア</h3><textarea id="shareText" readonly>${esc(share)}</textarea>
+    <div class="cta"><button class="btn" id="copyBtn">テキストをコピー</button><a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(share)}&url=${encodeURIComponent(location.origin+location.pathname)}">Xでシェア</a></div>
+    <p class="copied" id="copied" aria-live="polite"></p></div>
+  <div class="cta" style="margin-top:22px">${kind==='type'?'<button class="btn" data-start="full">自分も診断する</button>':'<button class="btn" data-start="full">もう一度診断する</button>'}${kind==='quick'?'<button class="btn ghost" data-start="full">16問でちゃんと診断</button>':''}<button class="btn ghost" id="toTypes">ほかのタイプを見る</button></div>`;
+  $('quiz').classList.remove('on');$('result').classList.add('on');
+  $('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-start]');if(s){start(s.dataset.start);return}
+  const t=e.target.closest('[data-type]');if(t){const [o,i]=t.dataset.type.split('|');showResult(o,i,'type');return}
+  if(e.target.id==='toTypes'){$('types').scrollIntoView({behavior:'smooth'});return}
+  if(e.target.id==='copyBtn'){
+    const ta=$('shareText');
+    const done=()=>{$('copied').textContent='コピーしました。プロフィールや投稿に貼ってね。'};
+    navigator.clipboard?.writeText(ta.value).then(done).catch(()=>{ta.select();try{document.execCommand('copy');done()}catch(_){$('copied').textContent='コピーできませんでした。上のテキストを長押しでコピーしてね。'}})
+      ?? (ta.select(),document.execCommand('copy'),done());
+  }
+});
+window.__uraomote={judge,decide,T,Q};
+}
+</script>
+</body>
+</html>
